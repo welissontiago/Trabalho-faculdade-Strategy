@@ -1,0 +1,26 @@
+<section class="faq" aria-label="Perguntas frequentes">
+  <div class="faq-header" data-aos="fade-up" data-aos-duration="1500">
+    <h1 class="font-bold text-5xl text-slate-950 poppins">Perguntas Frequentes</h1>
+    <p class="roboto text-slate-600 text-lg">
+      Tudo o que você precisa saber sobre a BrainStrategy. Não achou sua dúvida? Fale com a gente logo abaixo.
+    </p>
+  </div>
+
+  <div class="faq-list" data-aos="fade-up" data-aos-duration="2000">
+    @for (item of faqs; track item.pergunta; let i = $index) {
+      <div class="faq-panel" [class.is-open]="isOpen(i)">
+        <button type="button" class="faq-question-btn" (click)="toggle(i)" [attr.aria-expanded]="isOpen(i)">
+          <span class="faq-question poppins">{{ item.pergunta }}</span>
+          <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="faq-answer-wrapper">
+          <div class="faq-answer-inner">
+            <p class="faq-answer roboto">{{ item.resposta }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,113 @@
+<header class="header">
+  <div class="header-container flex justify-between top-5 content-center">
+    <h1 class="text-red-500 text-2xl text-violet-50 font-semibold hover:text-violet-100 cursor-pointer p-2">BrainStrategy</h1>
+    <nav class="flex gap-12 items-center">
+
+      <!-- Dropdown "Soluções" (mega-menu estilo Binance) -->
+      <div class="solucoes-dropdown" (mouseenter)="openMenu()" (mouseleave)="scheduleClose()">
+        <button type="button"
+          class="nav-trigger flex items-center gap-1 text-violet-50 text-lg hover:text-violet-200 cursor-pointer p-2 font-medium"
+          [class.is-open]="menuOpen()"
+          (click)="openMenu()"
+          aria-haspopup="true"
+          [attr.aria-expanded]="menuOpen()">
+          Soluções
+          <svg class="caret w-4 h-4 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div class="mega-menu" [class.show]="menuOpen()" role="menu" (mouseenter)="openMenu()" (mouseleave)="scheduleClose()">
+          <div class="mega-col">
+            <span class="mega-col-title">Plataforma</span>
+
+            <a class="mega-item" (click)="closeMenu()">
+              <span class="mega-icon material-icons">school</span>
+              <span class="mega-texts">
+                <span class="mega-item-title">Capacitação Empresarial</span>
+                <span class="mega-item-desc">Trilhas, cursos e certificações para sua equipe</span>
+              </span>
+            </a>
+
+            <a class="mega-item" (click)="closeMenu()">
+              <span class="mega-icon material-icons">groups</span>
+              <span class="mega-texts">
+                <span class="mega-item-title">Comunidade & Networking</span>
+                <span class="mega-item-desc">Conecte profissionais, mentores e empresas</span>
+              </span>
+            </a>
+
+            <a class="mega-item" (click)="closeMenu()">
+              <span class="mega-icon material-icons">menu_book</span>
+              <span class="mega-texts">
+                <span class="mega-item-title">Base de Conhecimento</span>
+                <span class="mega-item-desc">Documente projetos e registre aprendizados</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="mega-divider"></div>
+
+          <div class="mega-col">
+            <span class="mega-col-title">Avançado</span>
+
+            <a class="mega-item" (click)="closeMenu()">
+              <span class="mega-icon material-icons">rocket_launch</span>
+              <span class="mega-texts">
+                <span class="mega-item-title">Transformação Digital</span>
+                <span class="mega-item-desc">Conecte pessoas, processos e tecnologia</span>
+              </span>
+            </a>
+
+            <a class="mega-item" (click)="closeMenu()">
+              <span class="mega-icon material-icons">insights</span>
+              <span class="mega-texts">
+                <span class="mega-item-title">Gestão Inteligente</span>
+                <span class="mega-item-desc">Decisões baseadas em dados e indicadores</span>
+              </span>
+            </a>
+
+            <a class="mega-item" (click)="closeMenu()">
+              <span class="mega-icon material-icons">lightbulb</span>
+              <span class="mega-texts">
+                <span class="mega-item-title">Inovação & Crescimento</span>
+                <span class="mega-item-desc">Transforme ideias em resultados reais</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a class="text-violet-50 text-lg hover:text-violet-200 cursor-pointer p-2 font-medium" routerLink="/Densenvolvedores" routerLinkActive="active-link">Densenvolvedores</a>
+      <a class="text-violet-50 text-lg hover:text-violet-200 cursor-pointer p-2 font-medium" routerLink="/Sobre" routerLinkActive="active-link">Sobre</a>
+      <a class="text-violet-50 text-lg hover:text-violet-200 cursor-pointer p-2 font-medium" routerLink="/Contato" routerLinkActive="active-link">Contato</a>
+    </nav>
+    <div class="right-button flex items-center">
+      <button routerLink="/login" class="group flex items-center gap-1 px-4 py-2 rounded-md text-violet-50 font-medium transition-colors duration-500">
+        Entrar
+        <span class="relative w-5 h-5 flex items-center justify-center">
+          <svg class="absolute w-5 h-5 transition-opacity duration-300 opacity-100 group-hover:opacity-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+          <svg class="absolute w-5 h-5 transition-opacity duration-300 opacity-0 group-hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </span>
+      </button>
+
+      <button mat-flat-button class="group flex items-center px-4 py-2 rounded-md font-medium transition-colors duration-500 rounded-3xl bg-violet-200 !bg-violet-200 opacity-90">
+        <div class="flex items-center gap-1">
+          <span class="gradient-text-animated text-lg">Fale conosco</span>
+          <span class="relative w-5 h-5 flex items-center justify-center">
+            <svg class="absolute w-5 h-5 transition-opacity duration-300 opacity-100 group-hover:opacity-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <svg class="absolute w-5 h-5 transition-opacity duration-300 opacity-0 group-hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </button>
+    </div>
+  </div>
+</header>
